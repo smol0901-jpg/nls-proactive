@@ -1,0 +1,18 @@
+﻿{
+  "version": "1.0",
+  "modules": {
+    "label_editor": "modules/module_label_editor_v1.js",
+    "inventory_manager": "modules/module_inventory_manager_v1.js",
+    "qr_code": "modules/module_qr_v1.js",
+    "ai_analyzer": "modules/module_ai_analyzer_v1.js"
+  },
+  "ai_settings": {
+     "api_url": "", // Укажите URL вашего ИИ API или оставьте пустым для локального
+     "local_model_path": "" // Укажите путь к локальной модели ИИ
+  },
+  "db_settings": {
+      "type": "indexeddb", // Возможные значения: indexeddb, sqlite
+      "name": "NLSP_DB",
+      "version": 1
+  }
+}

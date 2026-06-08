@@ -1,0 +1,128 @@
+﻿/* css/style.css - Обновленный стиль для NLSP v7.1 */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f2; /* Светло-серый фон */
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #2c3e50; /* Темно-синий заголовок */
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+nav {
+    background-color: #34495e; /* Темно-серый навигация */
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+}
+
+.nav-btn {
+    background-color: #3498db; /* Синяя кнопка */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
+.nav-btn:hover {
+    background-color: #2980b9; /* Темнее при наведении */
+}
+
+main {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-section {
+    background-color: white;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.hidden {
+    display: none;
+}
+
+.editor-controls, .label-data-input, .template-actions, .ai-integration, .product-filters, .quick-template-controls, .employee-management, .data-management, .print-options {
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #ecf0f1; /* Светло-серый фон блоков */
+    border-radius: 3px;
+}
+
+.label-data-input label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+button {
+    background-color: #95a5a6; /* Серая кнопка */
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 0.9em;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+button:hover {
+    background-color: #7f8c8d; /* Темнее при наведении */
+}
+
+input[type="text"], input[type="number"], input[type="datetime-local"], select {
+    padding: 5px;
+    border: 1px solid #bdc3c7;
+    border-radius: 3px;
+    width: calc(100% - 12px); /* Учет padding */
+    margin-bottom: 5px;
+}
+
+.editable-block:focus {
+    outline: 2px solid #3498db; /* Обводка при фокусе */
+}
+
+.qrcode-block {
+    display: inline-block;
+    margin: 5px;
+}
+
+.line-block {
+    margin: 10px 0;
+}
+
+.printing-tips {
+    font-size: 0.85em;
+    color: #7f8c8d;
+    background-color: #fef9e7; /* Светло-желтый фон совета */
+    padding: 10px;
+    border-radius: 3px;
+    border-left: 3px solid #f1c40f;
+}
+
+footer {
+    background-color: #bdc3c7; /* Серый футер */
+    padding: 10px;
+    text-align: center;
+    font-size: 0.8em;
+    color: #2c3e50;
+}

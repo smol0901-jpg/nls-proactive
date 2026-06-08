@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Label System Proactive v7.1</title> <!-- Обновленный заголовок -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Подключение библиотеки для генерации QR-кода (например, qrcode.js) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Подключение библиотеки для печати (например, print-js) -->
+    <script src="https://printjs-4de6.kxcdn.com/print.min.js"></script>
+    <link rel="stylesheet" href="https://printjs-4de6.kxcdn.com/print.min.css">
+</head>
+<body>
+    <header>
+        <h1>🧠 NEURAL LABEL SYSTEM v7.1 | ВЛАВАШЕ ФУД КОМПАНИ</h1> <!-- Обновленный заголовок из HTML -->
+    </header>
+
+    <nav>
+        <button class="nav-btn" onclick="showSection('labelEditor')">🎨 Конструктор</button>
+        <button class="nav-btn" onclick="showSection('templateManager')">📋 Шаблоны этикеток</button>
+        <button class="nav-btn" onclick="showSection('productList')">📦 Список продуктов</button>
+        <button class="nav-btn" onclick="showSection('quickTemplate')">⚡ Быстрая маркировка</button>
+        <button class="nav-btn" onclick="showSection('settings')">⚙️ Настройки и ИИ</button>
+        <button class="nav-btn" onclick="showSection('preview')">👁️ Превью этикетки</button>
+    </nav>
+
+    <main>
+        <!-- Секция Конструктора этикеток -->
+        <section id="labelEditor" class="app-section">
+            <h2>🎨 Конструктор этикеток</h2>
+            <div class="editor-controls">
+                <button onclick="addBlock('text')">📝 Текст</button>
+                <button onclick="addBlock('table')">⊞ Таблица 2</button>
+                <button onclick="addBlock('qrcode')">🔳 QR-код</button>
+                <button onclick="addBlock('line')">➖ Линия</button>
+                <button onclick="addBlock('customHtml')">💻 Свой HTML</button>
+                <button onclick="saveTemplate()">💾 Сохранить как новый</button>
+                <button onclick="toggleLogo()">🖼️ Логотип компании</button> <span id="logo-status">Нет</span>
+            </div>
+            <div id="editor-preview" class="editor-preview-area" onclick="editElement(event)">
+                <!-- Превью этикетки будет формироваться здесь -->
+                <div id="label-content-preview">Кликните на текст для редактирования. <br>Добавьте блоки с помощью кнопок выше.</div>
+            </div>
+            <div class="label-data-input">
+                <h3>✏️ Данные этикетки</h3>
+                <label>Наименование: <input type="text" id="label-name" value="Новый продукт"></label><br>
+                <label>Дата вскрытия: <input type="datetime-local" id="label-open-date"></label><br>
+                <label>Годен до (авто): <input type="datetime-local" id="label-expiry-auto" readonly></label><br>
+                <label>Срок после вскрытия (часов): <input type="number" id="label-post-open-hours" value="24"></label><br>
+                <label>Вскрыл (ФИО): <select id="label-opened-by"><option value="">-- Выберите сотрудника --</option></select></label> <input type="text" id="label-opened-by-custom" placeholder="Или введите ФИО"><br>
+                <label>Партия: <input type="text" id="label-batch-number"></label><br>
+                <label>Условия хранения: <input type="text" id="label-storage-cond" value="-"></label><br>
+                <label>Аллергены: <input type="text" id="label-allergens" value=""></label><br>
+            </div>
+        </section>
+
+        <!-- Секция Управления шаблонами -->
+        <section id="templateManager" class="app-section hidden">
+            <h2>📋 Управление шаблонами</h2>
+            <div class="template-actions">
+                <select id="template-select"><option value="">-- Выберите шаблон --</option></select>
+                <button onclick="loadSelectedTemplate()">Загрузить</button>
+                <button onclick="deleteSelectedTemplate()">🗑️ Удалить</button>
+            </div>
+            <div class="ai-integration">
+                 <h3>🧠 Импорт/Экспорт шаблона для ИИ</h3>
+                 <p>1. Выгрузите текущий шаблон → отправьте нейросети для оптимизации.<br>
+                    2. Загрузите улучшенный JSON — он применится к текущему шаблону.</p>
+                 <button onclick="exportCurrentTemplate()">📥 Выгрузить шаблон</button>
+                 <input type="file" id="import-template-file" accept=".json" onchange="importTemplateFromFile(event)">
+                 <label for="import-template-file">📤 Загрузить от ИИ</label>
+            </div>
+        </section>
+
+        <!-- Секция Списка продуктов -->
+        <section id="productList" class="app-section hidden">
+            <h2>📦 Список продуктов</h2>
+            <div class="product-filters">
+                <button onclick="selectAllProducts()">✓ Все</button>
+                <!-- Добавьте другие фильтры -->
+            </div>
+            <div id="product-list-container">
+                <!-- Список продуктов будет добавляться сюда -->
+                <p>Здесь будет список продуктов.</p>
+            </div>
+            <button onclick="quickAddProduct()">⚡ Быстрое добавление +</button>
+        </section>
+
+        <!-- Секция Быстрого шаблона -->
+        <section id="quickTemplate" class="app-section hidden">
+            <h2>⚡ Быстрая маркировка</h2>
+            <div class="quick-template-controls">
+                <label>Продукт: <select id="quick-product-select"><option value="">-- Выберите продукт --</option></select></label><br>
+                <p>🌡️ Хранение: <span id="quick-storage-info">-</span></p>
+                <p>⏱️ Срок после вскрытия: <span id="quick-post-open-time">-</span> ч.</p>
+                <label>Дата и время вскрытия: <input type="datetime-local" id="quick-open-datetime"></label><br>
+                <label>Кто вскрыл: <select id="quick-opened-by"><option value="">-- Выберите сотрудника --</option></select></label> <input type="text" id="quick-opened-by-custom" placeholder="Или введите ФИО"><br>
+                <label>Номер партии: <input type="text" id="quick-batch-number"></label><br>
+            </div>
+            <button onclick="printQuickTemplate()">🖨️ ПЕЧАТЬ БЫСТРОГО ШАБЛОНА</button>
+        </section>
+
+        <!-- Секция Настроек и ИИ -->
+        <section id="settings" class="app-section hidden">
+            <h2>⚙️ Настройки и ИИ</h2>
+            <div class="employee-management">
+                <h3>👥 Список сотрудников</h3>
+                <input type="text" id="new-employee-name" placeholder="Имя нового сотрудника">
+                <button onclick="addEmployee()">Добавить</button>
+                <ul id="employee-list">
+                    <!-- Список сотрудников будет добавляться сюда -->
+                </ul>
+            </div>
+            <div class="data-management">
+                <h3>💾 Управление данными</h3>
+                <button onclick="fullExport()">📤 Полный экспорт</button>
+                <input type="file" id="import-data-file" accept=".json" onchange="fullImportFromFile(event)">
+                <label for="import-data-file">📥 Полный импорт</label>
+                <button onclick="confirmFullReset()">🗑️ Полный сброс</button>
+            </div>
+        </section>
+
+        <!-- Секция Превью этикетки -->
+        <section id="preview" class="app-section hidden">
+            <h2>👁️ Превью этикетки</h2>
+            <div id="final-label-preview" class="label-preview-container">
+                <!-- Превью финальной этикетки будет формироваться здесь -->
+            </div>
+            <div class="print-options">
+                <h3>🖨️ Настройки печати</h3>
+                <button onclick="checkQRContent()">🔍 Проверить содержимое QR-кода</button><br>
+                <label>Формат: <select id="print-format"><option value="single">📄 Одна этикетка</option><option value="package">📦 Пакет (выбранные)</option><option value="grid-2x3">сетка 2×3 (6 шт/лист)</option><option value="grid-3x4">сетка 3×4 (12 шт/лист)</option><option value="one-per-sheet">По одной на лист</option></select></label><br>
+                <label>Ориентация: <select id="print-orientation"><option value="portrait">📄 Книжная (Portrait)</option><option value="landscape">📄 Альбомная (Landscape)</option></select></label><br>
+                <label>Размер шаблона (мм): Ширина <input type="number" id="template-width-mm" value="58" min="10" max="200"> x Высота <input type="number" id="template-height-mm" value="40" min="10" max="200"></label><br>
+                <button onclick="performPrint()">🖨️ ПЕЧАТЬ</button>
+            </div>
+            <div class="printing-tips">
+                <p>💡 Совет: Для корректной печати убедитесь, что в настройках принтера:<br>
+                - Выбран правильный размер этикетки<br>
+                - Отключена опция "Масштабировать до страницы"<br>
+                - Установлены нулевые поля (0 мм)</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div id="status-bar">Статус: Готово | DB: Не подключено | AI: Не подключено</div>
+    </footer>
+
+    <script src="js/db_manager.js"></script>
+    <script src="js/ai_coordinator.js"></script>
+    <script src="js/main_app.js"></script> <!-- Основной скрипт с обновленной логикой -->
+</body>
+</html>
